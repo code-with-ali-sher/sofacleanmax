@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FAF6EF;
+  --color-sand: #EFE6D8;
+  --color-charcoal: #1F1D1B;
+  --color-muted: #5E5750;
+  --color-teal: #0F5C63;
+  --color-teal-dark: #0A4348;
+  --color-gold: #C9A24B;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-ink: #062B12;
+
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-ur-display: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+  --font-ur-body: "Noto Naskh Arabic", "DM Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #FAF6EF;
+    color: #1F1D1B;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  html[lang="ur"] {
+    font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+    font-size: 18px;
+    line-height: 1.9;
+  }
+
+  html[lang="ur"] h1,
+  html[lang="ur"] h2 {
+    font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+    line-height: 2.05;
+    padding-top: 0.14em;
+    padding-bottom: 0.18em;
+  }
+
+  html[lang="ur"] h3 {
+    font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+    font-weight: 700;
+    line-height: 1.7;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0F5C63;
+    outline-offset: 3px;
+  }
+
+  .dark-surface :focus-visible {
+    outline-color: #FAF6EF;
+  }
+}
+
+/* Signature stitched textile card: 1px outer line, 20px radius, 6px inset dashed gold stitch */
+.swatch-card {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid rgba(31, 29, 27, 0.14);
+}
+
+.swatch-card::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 14px;
+  border: 1px dashed rgba(201, 162, 75, 0.55);
+  pointer-events: none;
+}
+
+.swatch-card-selected {
+  border: 2px solid #0F5C63;
+}
+
+.swatch-card-selected::after {
+  border-color: rgba(201, 162, 75, 0.85);
+}
+
+.swatch-card-dark {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid rgba(250, 246, 239, 0.16);
+}
+
+.swatch-card-dark::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 14px;
+  border: 1px dashed rgba(201, 162, 75, 0.45);
+  pointer-events: none;
+}
+
+/* Stitched edge on individual swatch faces */
+.swatch-stitch {
+  position: relative;
+}
+
+.swatch-stitch::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 12px;
+  border: 1px dashed rgba(201, 162, 75, 0.72);
+  pointer-events: none;
+}
+
+/* Curtain sheer linen macro swatch (layered woven linen threads + soft vertical drape folds) */
+.linen-swatch-surface {
+  background-color: #E5D9C7;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 252, 246, 0.28) 0px,
+      rgba(255, 252, 246, 0.28) 1px,
+      rgba(120, 102, 78, 0.11) 1px,
+      rgba(120, 102, 78, 0.11) 2px,
+      transparent 2px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 252, 246, 0.22) 0px,
+      rgba(255, 252, 246, 0.22) 1px,
+      rgba(112, 96, 76, 0.09) 1px,
+      rgba(112, 96, 76, 0.09) 2px,
+      transparent 2px,
+      transparent 4px
+    ),
+    linear-gradient(
+      90deg,
+      #DDD0BC 0%,
+      #EFE6D7 16%,
+      #D2C2AB 31%,
+      #F2E9DB 49%,
+      #CFC0A9 66%,
+      #EFE6D8 84%,
+      #D8C9B4 100%
+    );
+  background-size: auto, auto, 100% 100%;
+  background-position: 0 0, 0 0, center;
+}
+
+/* Subtle hero settle animation once (no loop) */
+@keyframes heroSettle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-settle {
+  animation: heroSettle 2.5s cubic-bezier(0.16, 1, 0.3, 1) 1 forwards;
+}
+
+/* Running gold thread stitch line for loader */
+@keyframes stitchDraw {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes knotPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.loader-stitch-line {
+  stroke-dasharray: 8 7;
+  animation: stitchDraw 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.loader-knot {
+  transform-origin: center;
+  animation: knotPop 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.58s both;
+}
+
+/* Hide scrollbars cleanly on horizontal swatch button rail on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  .hero-settle {
+    animation: none;
+    transform: scale(1);
+  }
+  .loader-stitch-line,
+  .loader-knot {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

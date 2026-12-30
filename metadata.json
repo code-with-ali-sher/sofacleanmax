@@ -1,0 +1,6 @@
+{
+  "name": "Sofa Clean Max",
+  "description": "Sofa, carpet, mattress, and curtain cleaning service in Rawalpindi and Islamabad. Open 24 hours. Message on WhatsApp or call +92 341 8963309.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
